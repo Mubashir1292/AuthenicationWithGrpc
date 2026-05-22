@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package product;
+
+option php_namespace = "App\\Grpc\\Product";
+option php_metadata_namespace = "App\\Grpc\\Product\\Metadata";
+
+service ProductService {
+  rpc GetProduct (GetProductRequest) returns (GetProductResponse);
+  rpc ListProducts (ListProductsRequest) returns (ListProductsResponse);
+}
+
+message GetProductRequest {
+  int32 id = 1;
+}
+
+message GetProductResponse {
+  int32 id = 1;
+  string name = 2;
+  string description = 3;
+  float price = 4;
+  bool found = 5;
+}
+
+message ListProductsRequest {
+  int32 page = 1;
+  int32 per_page = 2;
+}
+
+message ListProductsResponse {
+  repeated GetProductResponse products = 1;
+  int32 total = 2;
+}
+
